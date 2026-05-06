@@ -82,6 +82,18 @@ public class TicTacToe {
         return true;
     }
 
+    public static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+
+    public static char getCurrentSymbol() {
+        if (currentPlayer.equals("Player 1")) {
+            return player1Symbol;
+        } else {
+            return player2Symbol;
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("Tic-Tac-Toe Game\n");
 
@@ -98,8 +110,9 @@ public class TicTacToe {
             col = getCol(slot);
 
             if (isValidMove(row, col)) {
-                System.out.println(currentPlayer + " chose slot: " + slot + " → Row: " + row + ", Col: " + col);
-                System.out.println("Move is valid!");
+                placeMove(row, col, getCurrentSymbol());
+                System.out.println(currentPlayer + " placed '" + getCurrentSymbol() + "' at slot " + slot + "\n");
+                printBoard();
                 break;
             }
         }
