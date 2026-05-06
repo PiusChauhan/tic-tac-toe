@@ -122,20 +122,54 @@ public class TicTacToe {
     static boolean isDraw = false;
     static boolean isHumanTurn = true;
 
+    public static boolean checkRow(char symbol, int row) {
+        for (int j = 0; j < 3; j++) {
+            if (board[row][j] != symbol) return false;
+        }
+        return true;
+    }
+
+    public static boolean checkCol(char symbol, int col) {
+        for (int i = 0; i < 3; i++) {
+            if (board[i][col] != symbol) return false;
+        }
+        return true;
+    }
+
+    public static boolean checkDiagonal(char symbol) {
+        boolean mainDiag = true;
+        boolean antiDiag = true;
+        for (int i = 0; i < 3; i++) {
+            if (board[i][i] != symbol) mainDiag = false;
+            if (board[i][2 - i] != symbol) antiDiag = false;
+        }
+        return mainDiag || antiDiag;
+    }
+
     public static boolean checkWin() {
         char symbol = getCurrentSymbol();
 
-        // Check rows
+        // Check all rows using loop
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) return true;
+            if (checkRow(symbol, i)) {
+                System.out.println(">> Win detected on Row " + (i + 1) + "!");
+                return true;
+            }
         }
-        // Check columns
+
+        // Check all columns using loop
         for (int j = 0; j < 3; j++) {
-            if (board[0][j] == symbol && board[1][j] == symbol && board[2][j] == symbol) return true;
+            if (checkCol(symbol, j)) {
+                System.out.println(">> Win detected on Column " + (j + 1) + "!");
+                return true;
+            }
         }
-        // Check diagonals
-        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) return true;
-        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) return true;
+
+        // Check diagonals using loop
+        if (checkDiagonal(symbol)) {
+            System.out.println(">> Win detected on Diagonal!");
+            return true;
+        }
 
         return false;
     }
