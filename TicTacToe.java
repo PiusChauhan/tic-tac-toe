@@ -174,13 +174,36 @@ public class TicTacToe {
         return false;
     }
 
-    public static boolean checkDraw() {
+    public static int countFilledCells() {
+        int filledCount = 0;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                if (board[i][j] == '-') return false;
+                if (board[i][j] != '-') {
+                    filledCount++;
+                }
             }
         }
-        return true;
+        return filledCount;
+    }
+
+    public static boolean checkDraw() {
+        boolean isFull = true;
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') {
+                    isFull = false;
+                    break;
+                }
+            }
+            if (!isFull) break;
+        }
+
+        if (isFull) {
+            System.out.println(">> All " + countFilledCells() + " cells filled. No winner!");
+        }
+
+        return isFull;
     }
 
     public static void main(String[] args) {
