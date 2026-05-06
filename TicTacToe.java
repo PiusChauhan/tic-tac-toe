@@ -118,6 +118,37 @@ public class TicTacToe {
         }
     }
 
+    static boolean gameOver = false;
+    static boolean isDraw = false;
+    static boolean isHumanTurn = true;
+
+    public static boolean checkWin() {
+        char symbol = getCurrentSymbol();
+
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) return true;
+        }
+        // Check columns
+        for (int j = 0; j < 3; j++) {
+            if (board[0][j] == symbol && board[1][j] == symbol && board[2][j] == symbol) return true;
+        }
+        // Check diagonals
+        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) return true;
+        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) return true;
+
+        return false;
+    }
+
+    public static boolean checkDraw() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') return false;
+            }
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         System.out.println("Tic-Tac-Toe Game\n");
 
@@ -125,25 +156,48 @@ public class TicTacToe {
 
         toss();
 
+        // Determine if human goes first
+        isHumanTurn = currentPlayer.equals("Player 1");
+
         printBoard();
 
-        // Human move
-        int row, col;
-        while (true) {
-            int slot = playerInput();
-            row = getRow(slot);
-            col = getCol(slot);
+        while (!gameOver && !isDraw) {
+            if (isHumanTurn) {
+                // Human move
+                while (true) {
+                    int slot = playerInput();
+                    int row = getRow(slot);
+                    int col = getCol(slot);
 
-            if (isValidMove(row, col)) {
-                placeMove(row, col, getCurrentSymbol());
-                System.out.println(currentPlayer + " placed '" + getCurrentSymbol() + "' at slot " + slot + "\n");
-                printBoard();
+                    if (isValidMove(row, col)) {
+                        placeMove(row, col, getCurrentSymbol());
+                        System.out.println(currentPlayer + " placed '" + getCurrentSymbol() + "' at slot " + slot + "\n");
+                        printBoard();
+                        break;
+                    }
+                }
+            } else {
+                // Computer move
+                computerMove();
+            }
+
+            // Check win
+            if (checkWin()) {
+                gameOver = true;
+                System.out.println(currentPlayer + " wins!");
                 break;
             }
-        }
 
-        // Computer move
-        switchPlayer();
-        computerMove();
+            // Check draw
+            if (checkDraw()) {
+                isDraw = true;
+                System.out.println("It's a draw!");
+                break;
+            }
+
+            // Switch turn
+            switchPlayer();
+            isHumanTurn = !isHumanTurn;
+        }
     }
 }
