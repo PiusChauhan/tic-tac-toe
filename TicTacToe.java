@@ -70,6 +70,18 @@ public class TicTacToe {
         return (slot - 1) % 3;
     }
 
+    public static boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Move out of bounds! Row and column must be between 0 and 2.");
+            return false;
+        }
+        if (board[row][col] != '-') {
+            System.out.println("Cell already occupied! Choose a different slot.");
+            return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         System.out.println("Tic-Tac-Toe Game\n");
 
@@ -79,9 +91,17 @@ public class TicTacToe {
 
         printBoard();
 
-        int slot = playerInput();
-        int row = getRow(slot);
-        int col = getCol(slot);
-        System.out.println(currentPlayer + " chose slot: " + slot + " → Row: " + row + ", Col: " + col);
+        int row, col;
+        while (true) {
+            int slot = playerInput();
+            row = getRow(slot);
+            col = getCol(slot);
+
+            if (isValidMove(row, col)) {
+                System.out.println(currentPlayer + " chose slot: " + slot + " → Row: " + row + ", Col: " + col);
+                System.out.println("Move is valid!");
+                break;
+            }
+        }
     }
 }
