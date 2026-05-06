@@ -94,6 +94,30 @@ public class TicTacToe {
         }
     }
 
+    public static void computerMove() {
+        Random random = new Random();
+        int slot, row, col;
+        while (true) {
+            slot = random.nextInt(9) + 1; // 1 to 9
+            row = getRow(slot);
+            col = getCol(slot);
+            if (isValidMove(row, col)) {
+                placeMove(row, col, getCurrentSymbol());
+                System.out.println("Computer (" + currentPlayer + ") placed '" + getCurrentSymbol() + "' at slot " + slot + "\n");
+                printBoard();
+                break;
+            }
+        }
+    }
+
+    public static void switchPlayer() {
+        if (currentPlayer.equals("Player 1")) {
+            currentPlayer = "Player 2";
+        } else {
+            currentPlayer = "Player 1";
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("Tic-Tac-Toe Game\n");
 
@@ -103,6 +127,7 @@ public class TicTacToe {
 
         printBoard();
 
+        // Human move
         int row, col;
         while (true) {
             int slot = playerInput();
@@ -116,5 +141,9 @@ public class TicTacToe {
                 break;
             }
         }
+
+        // Computer move
+        switchPlayer();
+        computerMove();
     }
 }
