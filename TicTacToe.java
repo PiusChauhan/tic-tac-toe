@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
@@ -6,6 +7,7 @@ public class TicTacToe {
     static char player1Symbol;
     static char player2Symbol;
     static String currentPlayer;
+    static Scanner scanner = new Scanner(System.in);
 
     public static void initializeBoard() {
         for (int i = 0; i < 3; i++) {
@@ -47,6 +49,19 @@ public class TicTacToe {
         System.out.println(currentPlayer + " goes first!\n");
     }
 
+    public static int playerInput() {
+        int slot;
+        while (true) {
+            System.out.print(currentPlayer + ", enter slot number (1-9): ");
+            slot = scanner.nextInt();
+            if (slot >= 1 && slot <= 9) {
+                return slot;
+            } else {
+                System.out.println("Invalid input! Please enter a number between 1 and 9.");
+            }
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("Tic-Tac-Toe Game\n");
 
@@ -55,5 +70,8 @@ public class TicTacToe {
         toss();
 
         printBoard();
+
+        int slot = playerInput();
+        System.out.println(currentPlayer + " chose slot: " + slot);
     }
 }
